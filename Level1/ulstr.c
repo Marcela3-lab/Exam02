@@ -3,34 +3,40 @@
 /*                                                        :::      ::::::::   */
 /*   ulstr.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marcebar <marcebar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marcela <marcela@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 19:01:27 by marcebar          #+#    #+#             */
-/*   Updated: 2026/06/09 19:12:42 by marcebar         ###   ########.fr       */
+/*   Updated: 2026/06/09 22:30:57 by marcela          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 
-void see_words(char *str)
+void	ulstr(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while (str[i])
+	while (str[i] != '\0')
 	{
-		if (str[i] >= 97 && str[i] <= 122)
-			str[i] = str[i] + 32;
-		else if (str[i] >= 65 && str[i] <= 122)
-		str[i] = str[i] - 32;
-		write(1,&str[i],1);
+		if (str[i] >= 'A' && str[i] <= 'Z')
+		{
+			str[i] += 32;
+			write(1, &str[i], 1);
+		}
+		else if (str[i] >= 'a' && str[i] <= 'z')
+		{
+			str[i] -= 32;
+			write(1, &str[i], 1);
+		}
+		else
+			write(1, &str[i], 1);
 		i++;
 	}
-	write(1, "\n", 1);
 }
 int main(int argc, char **argv)
 {
-	if (argc == 1)
-	see_words(argv[1]);
+	if (argc == 2)
+	ulstr(argv[1]);
 	write(1, "\n", 1);
 }
